@@ -78,6 +78,19 @@ The Playwright suite starts its own production preview on port 4173. It checks s
 
 For a static deployment, serve `packages/docs/dist`. Set `DOCS_BASE=/your-subpath/` when building for a subdirectory. The emitted worker and WASM asset are included in that output.
 
+## CI and GitHub Pages
+
+`.github/workflows/ci.yml` runs the full check on pull requests and pushes to `main`, using the mise-pinned toolchain and a frozen pnpm install. It installs Chromium for the browser tests and compiles the WASM solver from the pinned upstream sources.
+
+`.github/workflows/deploy-docs.yml` builds and publishes the docs on pushes to `main` or manual dispatch, following the build/artifact/deploy pattern in `modular-svg`. Configure the repository's Pages publishing source as **GitHub Actions**. The workflow supplies `DOCS_BASE=/<repository-name>/` and `VITE_REPO_URL` from `github.server_url` and `github.repository`. Before uploading the Pages artifact, it tests that the deployed subpath loads the WASM solver, both solver workers, the source viewer, and the repository link.
+
+The sidebar GitHub button reads `import.meta.env.VITE_REPO_URL`; the repository URL is not hardcoded in the app. Local builds infer the URL from the `origin` remote when the environment variable is absent. Without either source, the button is omitted. To verify a Pages build locally with an explicit link:
+
+```sh
+DOCS_BASE=/clingo-dragging/ VITE_REPO_URL=https://github.com/theknarf-experiments/clingo-dragging pnpm build
+DOCS_BASE=/clingo-dragging/ VITE_REPO_URL=https://github.com/theknarf-experiments/clingo-dragging pnpm --filter @clingo-dragging/docs exec playwright test --config playwright.pages.config.ts
+```
+
 ## Add an experiment
 
 1. Add a bounded ASP model to `packages/solver/src/programs/` with explicit `#show` declarations.

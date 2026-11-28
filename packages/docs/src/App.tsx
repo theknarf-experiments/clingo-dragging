@@ -4,6 +4,7 @@ import { Queens } from "./examples/Queens";
 import { Schedule } from "./examples/Schedule";
 import { Harmony } from "./examples/Harmony";
 import { CodeBlock } from "./CodeBlock";
+import { RepoLink } from "./RepoLink";
 import sudokuSource from "./examples/Sudoku.tsx?raw";
 import queensSource from "./examples/Queens.tsx?raw";
 import scheduleSource from "./examples/Schedule.tsx?raw";
@@ -234,6 +235,7 @@ export function App() {
           <br />
           declarative interactions.
         </div>
+        <RepoLink />
         <div className="nav-caption">
           EXPERIMENTS <span>{String(experiments.length).padStart(2, "0")}</span>
         </div>

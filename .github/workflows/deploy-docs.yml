@@ -1,0 +1,55 @@
+name: Deploy Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+  DOCS_BASE: /${{ github.event.repository.name }}/
+  VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+
+jobs:
+  build:
+    name: Build and verify docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up mise toolchain
+        uses: jdx/mise-action@v2
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build docs and WebAssembly solver
+        run: pnpm build
+      - name: Install Chromium
+        run: pnpm --filter @clingo-dragging/docs exec playwright install --with-deps chromium
+      - name: Verify the Pages build
+        run: pnpm --filter @clingo-dragging/docs exec playwright test --config playwright.pages.config.ts
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: packages/docs/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

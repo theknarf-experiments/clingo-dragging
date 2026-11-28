@@ -1,0 +1,13 @@
+{
+  "name": "@clingo-dragging/clingo-wasm",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "build:wasm": "mise run wasm:build",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'src/**/*.test.ts'"
+  }
+}

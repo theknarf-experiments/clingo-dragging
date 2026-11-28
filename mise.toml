@@ -1,0 +1,14 @@
+[tools]
+node = "26.6.0"
+pnpm = "10.33.0"
+emsdk = "6.0.6"
+cmake = "4.1.0"
+ninja = "1.12.1"
+
+[tasks.dev]
+description = "Build the solver if needed and start the React docs"
+run = "pnpm dev"
+
+[tasks.check]
+description = "Typecheck, test the real WASM solver, and build the docs"
+run = "pnpm check"

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+packages/clingo-wasm/vendor/
+packages/clingo-wasm/.build/
+packages/clingo-wasm/wasm/
+test-results/
+playwright-report/
+mise.local.toml
+.mise.local.toml
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
